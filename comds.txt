@@ -1,0 +1,12 @@
+pip install -r requirements.txt
+
+# 1. Fill in config.yaml (AWS keys, dates, bundle_id)
+
+# 2. Preview all rendered SQL — nothing executes
+python run.py --dry-run
+
+# 3. Execute the full pipeline
+python run.py --run
+
+# 4. Resume after a failure at step 8
+python run.py --run --start 8
