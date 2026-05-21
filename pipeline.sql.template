@@ -106,7 +106,7 @@ INNER JOIN (
       AND device_id IS NOT NULL AND device_id NOT IN ('', 'null')
 ) b ON TRIM(LOWER(o.device_id)) = b.device_id
 WHERE o.bundle_id = '{bundle_id}'
-  AND o.event_type IN ('install','INSTALL')
+  AND o.event_type IN ('install','INSTALL', 'install', 'instamart_firstorder')
   AND o.device_id IS NOT NULL AND o.device_id NOT IN ('', 'null','00000000-0000-0000-0000-000000000000')
   AND o.bundle_id IS NOT NULL AND o.bundle_id NOT IN ('', 'null')
   AND o.carrier IS NOT NULL
@@ -235,7 +235,7 @@ LEFT JOIN {database}.top_carriers tc
 LEFT JOIN imp_tables.device_specs_iceberg ds
     ON TRIM(LOWER(o.device_maker)) = TRIM(LOWER(ds.device_manufacturer))
    AND TRIM(LOWER(o.device_model)) = TRIM(LOWER(ds.device_model))
-INNER JOIN master_profiles_grofers.global_device_profiles mp
+INNER JOIN {master_profile_table} mp
     ON TRIM(LOWER(o.device_id)) = mp.device_id
 WHERE o.event_date BETWEEN '{train_organic_start}' AND '{train_organic_end}'
   AND o.bundle_id  = '{bundle_id}'
@@ -322,7 +322,7 @@ LEFT JOIN {database}.top_carriers tc
 LEFT JOIN imp_tables.device_specs_iceberg ds
     ON TRIM(LOWER(o.device_maker)) = TRIM(LOWER(ds.device_manufacturer))
    AND TRIM(LOWER(o.device_model)) = TRIM(LOWER(ds.device_model))
-INNER JOIN master_profiles_grofers.global_device_profiles mp
+INNER JOIN {master_profile_table} mp
     ON TRIM(LOWER(o.device_id)) = mp.device_id
 WHERE o.event_date BETWEEN '{val_organic_start}' AND '{val_organic_end}'
   AND o.bundle_id  = '{bundle_id}'
@@ -428,7 +428,7 @@ LEFT JOIN {database}.top_carriers tc
 LEFT JOIN imp_tables.device_specs_iceberg ds
     ON TRIM(LOWER(b.device_manufacturer)) = TRIM(LOWER(ds.device_manufacturer))
    AND TRIM(LOWER(b.device_model))        = TRIM(LOWER(ds.device_model))
-INNER JOIN master_profiles_grofers.global_device_profiles mp
+INNER JOIN {master_profile_table} mp
     ON TRIM(LOWER(b.device_id)) = mp.device_id
 WHERE b.year = {year} AND b.month = {month} AND b.day IN ({train_bids_days})
   AND b.device_id           IS NOT NULL AND b.device_id           NOT IN ('', 'null')
@@ -519,7 +519,7 @@ LEFT JOIN {database}.top_carriers tc
 LEFT JOIN imp_tables.device_specs_iceberg ds
     ON TRIM(LOWER(b.device_manufacturer)) = TRIM(LOWER(ds.device_manufacturer))
    AND TRIM(LOWER(b.device_model))        = TRIM(LOWER(ds.device_model))
-INNER JOIN master_profiles_grofers.global_device_profiles mp
+INNER JOIN {master_profile_table} mp
     ON TRIM(LOWER(b.device_id)) = mp.device_id
 WHERE b.year = {year} AND b.month = {month} AND b.day IN ({val_bids_days})
   AND b.device_id           IS NOT NULL AND b.device_id           NOT IN ('', 'null')
@@ -748,7 +748,7 @@ SELECT
     ) AS geo_inet,
     CONCAT(td.c_tier, '_', td.dist_pop)                                       AS ctier_pop
 FROM {database}.training_data td
-INNER JOIN master_profiles_grofers.global_device_profiles mp
+INNER JOIN {master_profile_table} mp
     ON td.dev_id = mp.device_id;
 
 
@@ -857,5 +857,5 @@ SELECT
     ) AS geo_inet,
     CONCAT(td.c_tier, '_', td.dist_pop)                                       AS ctier_pop
 FROM {database}.validation_data td
-INNER JOIN master_profiles_grofers.global_device_profiles mp
+INNER JOIN {master_profile_table} mp
     ON td.dev_id = mp.device_id;

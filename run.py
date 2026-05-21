@@ -88,6 +88,7 @@ def build_template_vars(cfg: dict) -> dict:
     return {
         "database":               cfg["database"],
         "bundle_id":              cfg["bundle_id"],
+        "master_profile_table":   cfg.get("master_profile_table", "master_profiles_grofers.global_device_profiles"),
         "s3_base":                cfg["s3_base"],
         "s3_organic_base":        cfg["s3_organic_base"],
         "year":                   year,

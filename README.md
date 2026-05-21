@@ -37,6 +37,7 @@ Edit **only** `config.yaml` between runs. Key sections:
 | `train.bids_days` | Days from `rtb_bids` for training negatives |
 | `train.recency_anchor` | Anchor date for recency buckets (`YYYY-MM-DD`) |
 | `val.*` | Same as `train.*` but for validation |
+| `master_profile_table` | Full Athena table name for master profiles (e.g. `master_profiles_grofers.global_device_profiles`) |
 
 > **Note:** `year` and `month` are auto-derived from `train.organic_start`.
 
